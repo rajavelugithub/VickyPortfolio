@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom premium scrollbar styling */
+::-webkit-scrollbar {
+  width: 6.5px;
+  height: 6.5px;
+}
+::-webkit-scrollbar-track {
+  background: #030303;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 99px;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hardware accelerate video and fixed backgrounds for 60fps scrolling */
+video, .fixed {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Torch Light effect overlay */
+.torch-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40; /* High enough to render over standard content but below modals/overlays */
+  background: radial-gradient(
+    circle 260px at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Glowing bulb effect on clicked elements */
+@keyframes bulbGlowCard {
+  0% {
+    box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    filter: brightness(1.1);
+  }
+  50% {
+    box-shadow: 0 0 45px 12px rgba(255, 255, 255, 0.95), 0 0 20px 4px rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 1);
+    filter: brightness(1.35);
+  }
+  100% {
+    box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes bulbGlowText {
+  0% {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4)) brightness(1.1);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(255, 255, 255, 1), 0 0 12px rgba(255, 255, 255, 0.8), 0 0 4px rgba(255, 255, 255, 0.5);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.95)) brightness(1.75);
+  }
+  100% {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4)) brightness(1.1);
+  }
+}
+
+/* Apply card/box glowing bulb animation */
+div.glowing-bulb-active {
+  animation: bulbGlowCard 1.2s ease-in-out infinite alternate !important;
+  position: relative;
+  z-index: 45;
+  transition: all 0.3s ease;
+}
+
+/* Apply text/icon glowing bulb animation */
+span.glowing-bulb-active,
+p.glowing-bulb-active,
+h1.glowing-bulb-active,
+h2.glowing-bulb-active,
+h3.glowing-bulb-active,
+h4.glowing-bulb-active,
+li.glowing-bulb-active,
+a.glowing-bulb-active,
+button.glowing-bulb-active,
+svg.glowing-bulb-active {
+  animation: bulbGlowText 1.2s ease-in-out infinite alternate !important;
+  position: relative;
+  z-index: 45;
+  transition: all 0.3s ease;
+}
+
+/* Specific override for category filter pills to keep a clean, premium Apple/Linear style contained glow */
+button.category-pill.glowing-bulb-active {
+  animation: categoryGlowPulse 1.2s ease-in-out infinite alternate !important;
+  position: relative;
+  overflow: hidden !important; /* Clip any large glows or inner shadows properly */
+  z-index: 5;
+  border-color: transparent !important;
+}
+
+button.category-pill.glowing-bulb-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  animation: categoryInnerGlow 1.2s ease-in-out infinite alternate !important;
+}
+
+@keyframes categoryInnerGlow {
+  0% {
+    opacity: 0.3;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+  }
+  50% {
+    opacity: 0.95;
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  100% {
+    opacity: 0.3;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+  }
+}
+
+@keyframes categoryGlowPulse {
+  0% {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  }
+  50% {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 6px rgba(255, 255, 255, 0.15) !important;
+  }
+  100% {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
