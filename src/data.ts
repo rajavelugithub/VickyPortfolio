@@ -18,18 +18,43 @@ export const projectsData: Project[] = [
     featured: true
   },
   {
-    id: 'minimalist-portfolio',
-    title: 'Precision Developer Portfolio Canvas',
-    description: 'A premium, modern portfolio highlighting cloud workflows and interactive experiences.',
+    id: 'weather-dashboard',
+    title: 'Weather Dashboard',
+    description: 'Developed a responsive weather application that fetches real-time weather information based on user-entered city names.',
     bulletPoints: [
-      'Engineered an elegant, monochrome, high-performance web experience in React and TypeScript with absolute layout fidelity.',
-      'Implemented immersive backgrounds with lazy-loaded video layouts, optimized element transforms, and mobile fluid design metrics.',
-      'Structured type-secure data schemes, responsive micro-interactions, custom CSS theme tokens, and fast build processes.'
+      'Integrated the WeatherAPI REST API using the Fetch API to display temperature, humidity, wind speed, weather conditions, and local time.',
+      'Implemented asynchronous API requests, input validation, and dynamic DOM updates for a smooth user experience.'
     ],
-    techStack: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'HTML5', 'CSS3'],
+    techStack: ['HTML', 'CSS', 'JavaScript', 'WeatherAPI'],
     category: 'Web Development',
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://github.com',
+    liveUrl: 'https://vercel.com/vickyvercel/weather-api',
+    featured: true
+  },
+  {
+    id: 'jokes-api',
+    title: 'Jokes Generator',
+    description: 'Developed an interactive web application that retrieves and displays jokes from a public REST API, featuring category filters.',
+    bulletPoints: [
+      'Integrated a jokes REST API utilizing modern Fetch API and asynchronous JavaScript (async/await) for seamless live data delivery.',
+      'Implemented category-based filtering and content search functionalities to customize user preferences.',
+      'Designed a clean, responsive user interface with modern typography, smooth transition animations, and a copy-to-clipboard feature.'
+    ],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Fetch API'],
+    category: 'Web Development',
+    liveUrl: 'https://jokes-api-project.vercel.app/',
+    featured: true
+  },
+  {
+    id: 'movie-finder',
+    title: 'Movie Finder',
+    description: 'Developed a client-side media explorer application that allows users to search for movies, view ratings, and read plot summaries.',
+    bulletPoints: [
+      'Integrated a movie search REST API to query comprehensive details, release years, genres, and cover artwork.',
+      'Implemented a dynamic grid interface, search-as-you-type functionality, and interactive detailed information modals.',
+      'Engineered a fully responsive layouts structure optimizing browsing experience across mobile and desktop devices.'
+    ],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'REST API'],
+    category: 'Web Development',
     featured: true
   }
 ];
