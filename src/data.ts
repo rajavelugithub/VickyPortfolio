@@ -27,7 +27,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'WeatherAPI'],
     category: 'Web Development',
-    liveUrl: 'https://vercel.com/vickyvercel/weather-api',
+    liveUrl: 'https://weather-api-tau-three.vercel.app/',
     featured: true
   },
   {
