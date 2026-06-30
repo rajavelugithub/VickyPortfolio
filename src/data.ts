@@ -55,6 +55,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'REST API'],
     category: 'Web Development',
+    liveUrl: 'https://show-finder-sooty.vercel.app/',
     featured: true
   }
 ];
